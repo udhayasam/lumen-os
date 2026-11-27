@@ -1,0 +1,81 @@
+# Lumen OS package list (installed with --no-install-recommends to stay light)
+
+# Kernel + live boot
+linux-image-generic
+initramfs-tools
+live-boot
+live-config
+live-config-systemd
+systemd-sysv
+sudo
+locales
+tzdata
+dbus-x11
+ca-certificates
+
+# Display server + login screen
+xorg
+xserver-xorg-video-all
+xserver-xorg-input-all
+lightdm
+lightdm-gtk-greeter
+
+# XFCE desktop (lightweight)
+xfce4
+xfce4-terminal
+xfce4-whiskermenu-plugin
+xfce4-pulseaudio-plugin
+xfce4-notifyd
+xfce4-screenshooter
+xfce4-taskmanager
+xfce4-power-manager
+thunar-archive-plugin
+thunar-volman
+xarchiver
+mousepad
+ristretto
+lxpolkit
+gvfs
+gvfs-backends
+udisks2
+
+# Sound
+pipewire-pulse
+wireplumber
+pavucontrol
+
+# Network
+network-manager
+network-manager-gnome
+
+# Look and feel
+arc-theme
+papirus-icon-theme
+fonts-noto-core
+gnome-themes-extra
+
+# Apps
+epiphany-browser
+
+# Installer + what it needs to install a bootloader
+calamares
+calamares-settings-debian
+grub-pc-bin
+grub-efi-amd64-bin
+grub2-common
+efibootmgr
+os-prober
+dosfstools
+fdisk
+parted
+ntfs-3g
+squashfs-tools
+btrfs-progs
+smartmontools
+e2fsprogs
+cryptsetup
+rsync
+nano
+librsvg2-bin
+librsvg2-common
+user-setup
