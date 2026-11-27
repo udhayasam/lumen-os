@@ -25,6 +25,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo ./build.sh
+          sudo chown -R "$USER" out
           cd out && sha256sum *.iso > SHA256SUMS && cat SHA256SUMS
 
       - name: Publish as a GitHub release
