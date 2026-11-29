@@ -64,6 +64,15 @@ FileManager=thunar
 TerminalEmulator=xfce4-terminal
 EOF
 xdg-mime default org.gnome.Epiphany.desktop x-scheme-handler/http x-scheme-handler/https text/html 2>/dev/null || true
+xdg-mime default atril.desktop application/pdf 2>/dev/null || true
+
+# ---- Bluetooth service
+systemctl enable bluetooth 2>/dev/null || true
+
+# ---- Flatpak / Flathub repository (for Software Center)
+if command -v flatpak >/dev/null; then
+  flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo 2>/dev/null || true
+fi
 
 # ---- Polkit agent so "enter password" dialogs work
 cat > /etc/xdg/autostart/lumen-polkit.desktop <<EOF

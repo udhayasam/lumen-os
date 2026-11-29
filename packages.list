@@ -56,6 +56,22 @@ gnome-themes-extra
 
 # Apps
 epiphany-browser
+galculator
+atril
+celluloid
+gnome-disk-utility
+xfce4-clipman-plugin
+redshift-gtk
+
+# Bluetooth
+bluez
+blueman
+libspa-0.2-bluetooth
+
+# App store (Flatpak, no snaps)
+flatpak
+gnome-software
+gnome-software-plugin-flatpak
 
 # Installer + what it needs to install a bootloader
 calamares

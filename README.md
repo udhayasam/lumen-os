@@ -5,8 +5,8 @@ A lightweight Linux distribution with a Windows-style desktop.
 - **Base:** Ubuntu 24.04 LTS (security updates until 2029)
 - **Desktop:** XFCE, laid out like Windows 10: bottom taskbar, Start menu with search, pinned apps, open-window buttons, system tray, clock, and a "show desktop" corner
 - **Look:** Arc theme, Papirus icons, Noto Sans font, its own logo and wallpaper (no Microsoft assets)
-- **Shortcuts:** `Super` Start menu, `Super+E` files, `Super+R` run, `Super+D` desktop, `Super+L` lock, `Ctrl+Shift+Esc` task manager, `Alt+Tab` switch windows, `Print` screenshot
-- **Apps:** Files (Thunar), Web browser (GNOME Web), Terminal, Text editor, Image viewer, Task manager, Archive manager
+- **Shortcuts:** `Super` Start menu, `Super+E` files, `Super+R` run, `Super+D` desktop, `Super+V` clipboard history, `Super+L` lock, `Ctrl+Shift+Esc` task manager, `Alt+Tab` switch windows, `Print` screenshot
+- **Apps:** Files (Thunar), Web browser (GNOME Web), Software Center (Flatpak/Flathub), Terminal, Text editor, Calculator, PDF viewer, Media player (Celluloid), Image viewer, Disks, Bluetooth manager, Night Light, Clipboard manager, Task manager, Archive manager
 - **Installer:** Calamares graphical installer, with an "Install Lumen OS" icon on the live desktop
 - **Boots on:** BIOS and UEFI (turn off Secure Boot; the boot loader isn't signed)
 
