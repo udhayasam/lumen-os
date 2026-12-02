@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Welcome to Udix
-Exec=udix-welcome
+Name=Welcome to Vantix
+Exec=vantix-welcome
 OnlyShowIn=XFCE;
 NoDisplay=true

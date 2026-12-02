@@ -1,23 +1,23 @@
 #!/bin/sh
-# Udix welcome window: shown once when the live session starts (never on installed systems).
+# Vantix welcome window: shown once when the live session starts (never on installed systems).
 [ -d /run/live/medium ] || exit 0
-MARK="${XDG_RUNTIME_DIR:-/tmp}/udix-welcome-shown"
+MARK="${XDG_RUNTIME_DIR:-/tmp}/vantix-welcome-shown"
 [ -e "$MARK" ] && exit 0
 touch "$MARK"
 sleep 4
 
 . /etc/os-release
-# Follow Udix dark/light mode in these GTK4 pop-ups
-if [ "$(xfconf-query -c xsettings -p /Net/ThemeName 2>/dev/null)" = "Udix" ]; then
+# Follow Vantix dark/light mode in these GTK4 pop-ups
+if [ "$(xfconf-query -c xsettings -p /Net/ThemeName 2>/dev/null)" = "Vantix" ]; then
   export ADW_DEBUG_COLOR_SCHEME=prefer-light
 else
   export ADW_DEBUG_COLOR_SCHEME=prefer-dark
 fi
-zenity --question --title="Welcome to $NAME" --icon=udix-logo --width=460 \
+zenity --question --title="Welcome to $NAME" --icon=vantix-logo --width=460 \
   --ok-label="Install $NAME" --cancel-label="Try $NAME" \
   --text="<span size='x-large' weight='bold'>Welcome to $NAME $VERSION</span>
 
-A lightweight Linux with a familiar desktop, ${UDIX_AUTHOR:+by $UDIX_AUTHOR}.
+A lightweight Linux with a familiar desktop, ${VANTIX_AUTHOR:+by $VANTIX_AUTHOR}.
 
 <b>Try $NAME</b> to look around. Nothing on your computer changes.
 <b>Install $NAME</b> to put it on this computer and create your own account.

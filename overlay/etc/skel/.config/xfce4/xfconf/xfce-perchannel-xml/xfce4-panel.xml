@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Udix: one Windows-style taskbar along the bottom -->
+<!-- Vantix: one Windows-style taskbar along the bottom -->
 <channel name="xfce4-panel" version="1.0">
   <property name="configver" type="int" value="2"/>
   <property name="panels" type="array">
@@ -39,7 +39,7 @@
   <property name="plugins" type="empty">
     <!-- Start menu -->
     <property name="plugin-1" type="string" value="whiskermenu">
-      <property name="button-icon" type="string" value="/usr/share/udix/logo.svg"/>
+      <property name="button-icon" type="string" value="/usr/share/vantix/logo.svg"/>
       <property name="show-button-title" type="bool" value="false"/>
       <property name="show-button-icon" type="bool" value="true"/>
       <property name="button-single-row" type="bool" value="false"/>
@@ -55,7 +55,7 @@
         <value type="string" value="galculator.desktop"/>
         <value type="string" value="org.gnome.Software.desktop"/>
         <value type="string" value="xfce-settings-manager.desktop"/>
-        <value type="string" value="udix-about.desktop"/>
+        <value type="string" value="vantix-about.desktop"/>
       </property>
     </property>
     <!-- Pinned apps -->

@@ -1,8 +1,8 @@
 #!/bin/sh
-# "About Udix": logo, version, author and this computer's specs.
+# "About Vantix": logo, version, author and this computer's specs.
 . /etc/os-release
-# Follow Udix dark/light mode in these GTK4 pop-ups
-if [ "$(xfconf-query -c xsettings -p /Net/ThemeName 2>/dev/null)" = "Udix" ]; then
+# Follow Vantix dark/light mode in these GTK4 pop-ups
+if [ "$(xfconf-query -c xsettings -p /Net/ThemeName 2>/dev/null)" = "Vantix" ]; then
   export ADW_DEBUG_COLOR_SCHEME=prefer-light
 else
   export ADW_DEBUG_COLOR_SCHEME=prefer-dark
@@ -17,9 +17,9 @@ KERNEL=$(uname -r)
 SESSION="XFCE $(xfce4-session --version 2>/dev/null | grep -oE "[0-9]+\.[0-9]+" | head -1)"
 LIVE=""; [ -d /run/live/medium ] && LIVE="  (running live from USB/ISO)"
 
-zenity --info --title="About $NAME" --icon=udix-logo --width=480 --ok-label="Close" \
+zenity --info --title="About $NAME" --icon=vantix-logo --width=480 --ok-label="Close" \
   --text="<span size='xx-large' weight='bold'>$NAME</span>  <span size='large'>$VERSION</span>
-${UDIX_AUTHOR:+by $UDIX_AUTHOR}$LIVE
+${VANTIX_AUTHOR:+by $VANTIX_AUTHOR}$LIVE
 
 <b>Processor:</b>  $CPU ($CORES cores)
 <b>Memory:</b>  $MEM

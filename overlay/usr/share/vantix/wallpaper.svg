@@ -22,7 +22,7 @@
   <!-- faint brand mark -->
   <g transform="translate(1420 360)" opacity="0.10">
     <polyline points="-150,-60 -90,0 -150,60" fill="none" stroke="#1ec8d8" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M-40 -80 v90 a62 62 0 0 0 124 0 v-90" fill="none" stroke="#ffffff" stroke-width="34" stroke-linecap="round"/>
-    <rect x="110" y="70" width="56" height="26" rx="6" fill="#1ec8d8"/>
+    <polyline points="-40,-80 22,72 84,-80" fill="none" stroke="#ffffff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="100" y="56" width="56" height="26" rx="6" fill="#1ec8d8"/>
   </g>
 </svg>

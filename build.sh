@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Udix build script, by Udhayakumar
+# Vantix build script, by Udhayakumar
 # Builds a bootable, installable live ISO: Ubuntu 24.04 base + XFCE styled like Windows.
 # Run on Ubuntu 24.04 (or a VM with it) as root:   sudo ./build.sh
-# Output: out/udix-<version>-amd64.iso  (boots on BIOS and UEFI, including Secure Boot)
+# Output: out/vantix-<version>-amd64.iso  (boots on BIOS and UEFI, including Secure Boot)
 set -euo pipefail
 
-OS_NAME="Udix"
-OS_ID="udix"
+OS_NAME="Vantix"
+OS_ID="vantix"
 OS_VERSION="1.0"
 OS_AUTHOR="Udhayakumar"
 UBUNTU_SUITE="noble"
@@ -158,13 +158,13 @@ cp "$CHROOT/usr/lib/shim/shimx64.efi.signed.latest" "$ISO_DIR/EFI/boot/bootx64.e
 cp "$CHROOT/usr/lib/shim/mmx64.efi"                 "$ISO_DIR/EFI/boot/mmx64.efi"
 cp "$CHROOT/usr/lib/grub/x86_64-efi-signed/gcdx64.efi.signed" "$ISO_DIR/EFI/boot/grubx64.efi"
 EFI_IMG="$WORK/efiboot.img"
-rm -f "$EFI_IMG"; mkfs.vfat -C -n UDIX_EFI "$EFI_IMG" 10240 >/dev/null
+rm -f "$EFI_IMG"; mkfs.vfat -C -n VANTIX_EFI "$EFI_IMG" 10240 >/dev/null
 mmd -i "$EFI_IMG" ::/EFI ::/EFI/boot
 mcopy -i "$EFI_IMG" "$ISO_DIR"/EFI/boot/*.efi ::/EFI/boot/
 
 log "Building ISO"
 rm -f "$ISO"
-xorriso -as mkisofs -r -J -joliet-long -V "UDIX" -o "$ISO" \
+xorriso -as mkisofs -r -J -joliet-long -V "VANTIX" -o "$ISO" \
   --grub2-mbr /usr/lib/grub/i386-pc/boot_hybrid.img \
   -partition_offset 16 --mbr-force-bootable \
   -append_partition 2 28732ac11ff8d211ba4b00a0c93ec93b "$EFI_IMG" \

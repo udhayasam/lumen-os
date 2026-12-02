@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Udix: XFCE default shortcuts plus Windows-style ones (tap Win = Start menu via xcape + Ctrl+Esc, Win+E/R/D/L/V/I, Win+Shift+S, Win+arrows) -->
+<!-- Vantix: XFCE default shortcuts plus Windows-style ones (tap Win = Start menu via xcape + Ctrl+Esc, Win+E/R/D/L/V/I, Win+Shift+S, Win+arrows) -->
 <channel name="xfce4-keyboard-shortcuts" version="1.0">
   <property name="commands" type="empty">
     <property name="default" type="empty">

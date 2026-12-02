@@ -1,4 +1,4 @@
-# Udix package list (installed with --no-install-recommends to stay light)
+# Vantix package list (installed with --no-install-recommends to stay light)
 
 # Kernel + live boot
 linux-image-generic

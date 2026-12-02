@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=About Udix
+Name=About Vantix
 Comment=Version, author and this computer's specs
-Exec=udix-about
-Icon=udix-logo
+Exec=vantix-about
+Icon=vantix-logo
 Categories=System;Settings;
 Keywords=about;system;info;version;specs;

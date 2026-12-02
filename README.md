@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="overlay/usr/share/udix/logo.svg" width="120" alt="Udix logo">
+  <img src="overlay/usr/share/vantix/logo.svg" width="120" alt="Vantix logo">
 </p>
 
-<h1 align="center">Udix</h1>
+<h1 align="center">Vantix</h1>
 
 <p align="center">
   <b>Lightweight Linux. Familiar desktop.</b><br>
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/desktop.png" width="720" alt="Udix desktop">
+  <img src="docs/desktop.png" width="720" alt="Vantix desktop">
 </p>
 
 ## Features
@@ -36,10 +36,10 @@
 - "Additional Drivers" tool for NVIDIA graphics cards
 
 **Looks the part**
-- Dark theme with Udix cyan accents, plus a one-click dark/light switch on the taskbar
-- Udix boot animation, login screen and installer
-- Welcome window: **Try Udix** or **Install Udix**
-- "About Udix" with version and computer specs
+- Dark theme with Vantix cyan accents, plus a one-click dark/light switch on the taskbar
+- Vantix boot animation, login screen and installer
+- Welcome window: **Try Vantix** or **Install Vantix**
+- "About Vantix" with version and computer specs
 
 **Installs anywhere**
 - Graphical installer: pick your language, disk and create your account
@@ -56,9 +56,9 @@
 1. [Download the ISO](https://github.com/udhayasam/lumen-os/releases/latest).
 2. **VirtualBox:** New → choose the ISO → tick **Skip Unattended Installation** → Type *Linux*, *Ubuntu (64-bit)*, 4 GB RAM, 20 GB disk.
    **Real PC:** write the ISO to a USB stick with [balenaEtcher](https://etcher.balena.io) and boot from it.
-3. Choose **Install Udix** in the welcome window and follow the steps.
+3. Choose **Install Vantix** in the welcome window and follow the steps.
 
-Live session login (if ever asked): user `udix`, password `live`. Recommended: 2 GB RAM (4 GB with Wine), 20 GB disk.
+Live session login (if ever asked): user `vantix`, password `live`. Recommended: 2 GB RAM (4 GB with Wine), 20 GB disk.
 
 ## Build it yourself
 
@@ -76,11 +76,11 @@ The ISO appears in `out/`. Every push to `main` also builds a new ISO automatica
 |---|---|
 | Name, version, author | top of `build.sh` |
 | Apps | `packages.list` |
-| Logo / wallpaper | `overlay/usr/share/udix/` |
+| Logo / wallpaper | `overlay/usr/share/vantix/` |
 | Taskbar, theme, shortcuts | `overlay/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/` |
 | Accent color, branding, installer | `customize.sh` |
-| Boot animation | `overlay/usr/share/plymouth/themes/udix/` |
+| Boot animation | `overlay/usr/share/plymouth/themes/vantix/` |
 
 ## License
 
-Udix is built from free and open-source software (mostly GPL). The build scripts in this repository are free to use and modify. Udix is not affiliated with Microsoft, Canonical or Ubuntu.
+Vantix is built from free and open-source software (mostly GPL). The build scripts in this repository are free to use and modify. Vantix is not affiliated with Microsoft, Canonical or Ubuntu.

@@ -1,4 +1,4 @@
-# Udix: compressed swap in RAM, makes low-memory PCs and VMs run smoother
+# Vantix: compressed swap in RAM, makes low-memory PCs and VMs run smoother
 ALGO=zstd
 PERCENT=50
 PRIORITY=100

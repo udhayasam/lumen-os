@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Runs inside the chroot. Applies Udix branding, theme, defaults and installer tweaks.
+# Runs inside the chroot. Applies Vantix branding, theme, defaults and installer tweaks.
 set -euo pipefail
-: "${OS_NAME:=Udix}" "${OS_ID:=udix}" "${OS_VERSION:=1.0}" "${OS_AUTHOR:=Udhayakumar}"
-SHARE=/usr/share/udix
+: "${OS_NAME:=Vantix}" "${OS_ID:=vantix}" "${OS_VERSION:=1.0}" "${OS_AUTHOR:=Udhayakumar}"
+SHARE=/usr/share/vantix
 
 # ---- Locale
 sed -i 's/^# *en_US.UTF-8/en_US.UTF-8/' /etc/locale.gen 2>/dev/null || echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen
@@ -21,8 +21,8 @@ ID=$OS_ID
 ID_LIKE="ubuntu debian"
 UBUNTU_CODENAME=noble
 HOME_URL="https://github.com/udhayasam/lumen-os"
-LOGO=udix-logo
-UDIX_AUTHOR="$OS_AUTHOR"
+LOGO=vantix-logo
+VANTIX_AUTHOR="$OS_AUTHOR"
 EOF
 ln -sf ../usr/lib/os-release /etc/os-release
 echo "$OS_ID" > /etc/hostname
@@ -41,10 +41,10 @@ EOF
 
 # ---- Logo as an icon everywhere
 mkdir -p /usr/share/icons/hicolor/scalable/apps
-cp $SHARE/logo.svg /usr/share/icons/hicolor/scalable/apps/udix-logo.svg
+cp $SHARE/logo.svg /usr/share/icons/hicolor/scalable/apps/vantix-logo.svg
 for s in 32 48 64 128 256; do
   d=/usr/share/icons/hicolor/${s}x${s}/apps; mkdir -p "$d"
-  rsvg-convert -w $s -h $s $SHARE/logo.svg -o "$d/udix-logo.png"
+  rsvg-convert -w $s -h $s $SHARE/logo.svg -o "$d/vantix-logo.png"
 done
 rsvg-convert -w 256 -h 256 $SHARE/logo.svg -o $SHARE/logo.png
 gtk-update-icon-cache -q -f /usr/share/icons/hicolor 2>/dev/null || true
@@ -54,7 +54,7 @@ f=/usr/share/backgrounds/xfce/xfce-shapes.svg
 dpkg-divert --quiet --local --rename --add "$f"
 cp $SHARE/wallpaper.svg "$f"
 
-# ---- Theme: Arc recolored to Udix cyan, light ("Udix") and dark ("Udix-Dark")
+# ---- Theme: Arc recolored to Vantix cyan, light ("Vantix") and dark ("Vantix-Dark")
 ACCENT="#1ec8d8"; ACCENT_RGB="30, 200, 216"
 make_theme() {   # make_theme <source theme> <new name> <main css>
   local src=/usr/share/themes/$1 dst=/usr/share/themes/$2 css=$3 g r rel
@@ -73,16 +73,16 @@ make_theme() {   # make_theme <source theme> <new name> <main css>
   # GTK 2 apps: recolor the accent in the rc files too
   [ -d "$dst/gtk-2.0" ] && sed -i "s/#5294e2/$ACCENT/Ig" "$dst"/gtk-2.0/gtkrc 2>/dev/null || true
 }
-make_theme Arc      Udix      gtk-main.css
-make_theme Arc-Dark Udix-Dark gtk-main-dark.css
+make_theme Arc      Vantix      gtk-main.css
+make_theme Arc-Dark Vantix-Dark gtk-main-dark.css
 # Libadwaita apps (Software Center) follow the system dark preference
 mkdir -p /etc/dconf/db/local.d /etc/dconf/profile
 printf 'user-db:user\nsystem-db:local\n' > /etc/dconf/profile/user
-printf "[org/gnome/desktop/interface]\ncolor-scheme='prefer-dark'\ngtk-theme='Udix-Dark'\nicon-theme='Papirus-Dark'\naccent-color='teal'\n" \
-  > /etc/dconf/db/local.d/00-udix
+printf "[org/gnome/desktop/interface]\ncolor-scheme='prefer-dark'\ngtk-theme='Vantix-Dark'\nicon-theme='Papirus-Dark'\naccent-color='teal'\n" \
+  > /etc/dconf/db/local.d/00-vantix
 dconf update 2>/dev/null || true
 
-# Folder icons in Udix cyan (Papirus ships every color; repoint blue -> cyan)
+# Folder icons in Vantix cyan (Papirus ships every color; repoint blue -> cyan)
 for d in /usr/share/icons/Papirus/*/places; do
   [ -d "$d" ] && [ ! -L "$d" ] || continue
   find "$d" -maxdepth 1 -type l | while read -r link; do
@@ -105,7 +105,7 @@ fi
 cp /usr/share/applications/thunar.desktop               $P/launcher-9/thunar.desktop
 cp /usr/share/applications/$BROWSER_DESKTOP             $P/launcher-10/browser.desktop
 cp /usr/share/applications/xfce4-terminal.desktop       $P/launcher-11/terminal.desktop
-cp /usr/share/applications/udix-theme-toggle.desktop    $P/launcher-14/theme-toggle.desktop
+cp /usr/share/applications/vantix-theme-toggle.desktop    $P/launcher-14/theme-toggle.desktop
 
 # ---- Default apps
 mkdir -p /etc/xdg/xfce4
@@ -146,25 +146,25 @@ mkdir -p /etc/lightdm/lightdm.conf.d
 cat > /etc/lightdm/lightdm-gtk-greeter.conf <<EOF
 [greeter]
 background=$SHARE/wallpaper.svg
-theme-name=Udix-Dark
+theme-name=Vantix-Dark
 icon-theme-name=Papirus-Dark
 font-name=Noto Sans 11
 default-user-image=$SHARE/logo.svg
 indicators=~host;~spacer;~clock;~spacer;~session;~a11y;~power
 clock-format=%H:%M   %a %d %b
 EOF
-cat > /etc/lightdm/lightdm.conf.d/50-udix.conf <<EOF
+cat > /etc/lightdm/lightdm.conf.d/50-vantix.conf <<EOF
 [Seat:*]
 greeter-session=lightdm-gtk-greeter
 user-session=xfce
 EOF
 
 # ---- Boot animation (Plymouth)
-T=/usr/share/plymouth/themes/udix
+T=/usr/share/plymouth/themes/vantix
 rsvg-convert -w 160 -h 160 $SHARE/boot-logo.svg   -o $T/logo.png
 rsvg-convert -w 20  -h 10  $SHARE/boot-cursor.svg -o $T/cursor.png
-update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth $T/udix.plymouth 200 >/dev/null
-update-alternatives --set default.plymouth $T/udix.plymouth >/dev/null
+update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth $T/vantix.plymouth 200 >/dev/null
+update-alternatives --set default.plymouth $T/vantix.plymouth >/dev/null
 
 # ---- Installer (Calamares) branding + Ubuntu fixes
 if [ -d /etc/calamares ]; then
@@ -228,7 +228,7 @@ fi
 # ---- Installer helper scripts: the Debian ones point at Debian servers, use Ubuntu's
 cat > /usr/sbin/sources-media <<'XEOF'
 #!/bin/sh
-# Udix: there is no package pool on the live medium, nothing to mount
+# Vantix: there is no package pool on the live medium, nothing to mount
 exit 0
 XEOF
 cat > /usr/sbin/sources-final <<'XEOF'
@@ -286,7 +286,7 @@ U=/etc/calamares/modules/users.conf
 grep -q dictcheck "$U" || sed -i 's/^\(\s*\)- minclass=0/&\n\1- dictcheck=0/' "$U"
 grep -q '^allowWeakPasswords' "$U" || printf 'allowWeakPasswords: true\nallowWeakPasswordsDefault: false\n' >> "$U"
 
-# ---- "Install Udix" launcher. The Debian installer package adds an "Install Debian"
+# ---- "Install Vantix" launcher. The Debian installer package adds an "Install Debian"
 # icon to the live desktop at login; rebrand both the menu entry and that icon.
 # (The package is removed during installation, so installed systems don't get them.)
 L=/usr/share/applications/calamares-install-debian.desktop
@@ -299,7 +299,7 @@ Name=Install $OS_NAME
 GenericName=System Installer
 Comment=Install $OS_NAME on this computer
 Exec=calamares-install-debian
-Icon=udix-logo
+Icon=vantix-logo
 Terminal=false
 Categories=System;
 Keywords=install;installer;calamares;
@@ -324,7 +324,7 @@ rm -f /usr/share/applications/install-debian.desktop
 
 # ---- Sign the live user in automatically (live session only, via a live-config hook)
 mkdir -p /lib/live/config
-cat > /lib/live/config/2000-udix-autologin <<XEOF
+cat > /lib/live/config/2000-vantix-autologin <<XEOF
 #!/bin/sh
 U=$OS_ID
 for p in \$(cat /proc/cmdline); do
@@ -334,7 +334,7 @@ mkdir -p /etc/lightdm/lightdm.conf.d
 printf '[Seat:*]\nautologin-user=%s\nautologin-user-timeout=0\nautologin-session=xfce\n' "\$U" \\
   > /etc/lightdm/lightdm.conf.d/90-live-autologin.conf
 XEOF
-chmod +x /lib/live/config/2000-udix-autologin
+chmod +x /lib/live/config/2000-vantix-autologin
 
 # ---- Initramfs with live-boot and the boot animation
 update-initramfs -u -k all >/dev/null 2>&1 || update-initramfs -c -k all

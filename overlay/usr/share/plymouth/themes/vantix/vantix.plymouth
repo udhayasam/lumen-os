@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Vantix
+Description=Vantix boot animation: the logo with a blinking cursor
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/vantix
+ScriptFile=/usr/share/plymouth/themes/vantix/vantix.script

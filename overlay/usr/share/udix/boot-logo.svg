@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
-  <!-- Boot animation logo: the Udix mark without background or cursor (the cursor blinks separately) -->
-  <polyline points="24,46 40,62 24,78" fill="none" stroke="#1ec8d8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M54 40 v28 a19 19 0 0 0 38 0 v-28" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
-</svg>
