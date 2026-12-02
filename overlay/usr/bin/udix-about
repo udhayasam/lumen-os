@@ -1,0 +1,32 @@
+#!/bin/sh
+# "About Udix": logo, version, author and this computer's specs.
+. /etc/os-release
+# Follow Udix dark/light mode in these GTK4 pop-ups
+if [ "$(xfconf-query -c xsettings -p /Net/ThemeName 2>/dev/null)" = "Udix" ]; then
+  export ADW_DEBUG_COLOR_SCHEME=prefer-light
+else
+  export ADW_DEBUG_COLOR_SCHEME=prefer-dark
+fi
+esc() { sed 's/&/and/g; s/</(/g; s/>/)/g'; }
+CPU=$(grep -m1 'model name' /proc/cpuinfo | cut -d: -f2 | sed 's/^ *//' | esc)
+CORES=$(nproc)
+MEM=$(free -h --si | awk '/^Mem:/{print $2}')
+DISK=$(df -h --output=size,avail / | awk 'NR==2{print $1" total, "$2" free"}')
+GPU=$(lspci 2>/dev/null | grep -m1 -iE 'vga|3d|display' | sed -E 's/^[0-9a-f:.]+ [^:]+: //' | esc)
+KERNEL=$(uname -r)
+SESSION="XFCE $(xfce4-session --version 2>/dev/null | grep -oE "[0-9]+\.[0-9]+" | head -1)"
+LIVE=""; [ -d /run/live/medium ] && LIVE="  (running live from USB/ISO)"
+
+zenity --info --title="About $NAME" --icon=udix-logo --width=480 --ok-label="Close" \
+  --text="<span size='xx-large' weight='bold'>$NAME</span>  <span size='large'>$VERSION</span>
+${UDIX_AUTHOR:+by $UDIX_AUTHOR}$LIVE
+
+<b>Processor:</b>  $CPU ($CORES cores)
+<b>Memory:</b>  $MEM
+<b>Graphics:</b>  ${GPU:-unknown}
+<b>Disk:</b>  $DISK
+<b>Kernel:</b>  Linux $KERNEL
+<b>Desktop:</b>  $SESSION
+<b>Based on:</b>  Ubuntu 24.04 LTS
+
+<small>Built from free and open-source software.</small>"

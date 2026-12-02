@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Dark / Light Mode
+Comment=Switch between dark and light mode
+Exec=udix-theme-toggle
+Icon=weather-clear-night
+Categories=Settings;
+Keywords=dark;light;theme;mode;

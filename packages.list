@@ -1,4 +1,4 @@
-# Lumen OS package list (installed with --no-install-recommends to stay light)
+# Udix package list (installed with --no-install-recommends to stay light)
 
 # Kernel + live boot
 linux-image-generic
@@ -12,6 +12,12 @@ locales
 tzdata
 dbus-x11
 ca-certificates
+zram-tools
+
+# Boot animation
+plymouth
+plymouth-label
+plymouth-themes
 
 # Display server + login screen
 xorg
@@ -29,6 +35,7 @@ xfce4-notifyd
 xfce4-screenshooter
 xfce4-taskmanager
 xfce4-power-manager
+xfce4-power-manager-plugins
 thunar-archive-plugin
 thunar-volman
 xarchiver
@@ -38,6 +45,10 @@ lxpolkit
 gvfs
 gvfs-backends
 udisks2
+zenity
+xcape
+libglib2.0-bin
+dconf-cli
 
 # Sound
 pipewire-pulse
@@ -54,8 +65,12 @@ papirus-icon-theme
 fonts-noto-core
 gnome-themes-extra
 
-# Apps
-epiphany-browser
+# Fonts that match Microsoft Office documents (Calibri, Cambria, Arial, Times, Courier)
+fonts-crosextra-carlito
+fonts-crosextra-caladea
+fonts-liberation
+
+# Apps (Firefox comes from Mozilla's own repository, see build.sh)
 galculator
 atril
 celluloid
@@ -63,21 +78,46 @@ gnome-disk-utility
 xfce4-clipman-plugin
 redshift-gtk
 
+# Run Windows programs
+wine
+wine64
+wine32:i386
+
 # Bluetooth
 bluez
 blueman
 libspa-0.2-bluetooth
+
+# Printing
+cups
+cups-filters
+cups-bsd
+ipp-usb
+system-config-printer
+printer-driver-gutenprint
+printer-driver-hpcups
+
+# Graphics drivers tool (Software & Updates > Additional Drivers)
+ubuntu-drivers-common
+software-properties-gtk
+
+# VirtualBox: screen auto-resize and shared clipboard
+virtualbox-guest-utils
+virtualbox-guest-x11
 
 # App store (Flatpak, no snaps)
 flatpak
 gnome-software
 gnome-software-plugin-flatpak
 
-# Installer + what it needs to install a bootloader
+# Installer + what it needs to install a bootloader (BIOS + UEFI with Secure Boot)
 calamares
 calamares-settings-debian
+grub-pc
 grub-pc-bin
 grub-efi-amd64-bin
+grub-efi-amd64-signed
+shim-signed
 grub2-common
 efibootmgr
 os-prober

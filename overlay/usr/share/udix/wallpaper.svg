@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05070b"/>
+      <stop offset="0.6" stop-color="#0b1219"/>
+      <stop offset="1" stop-color="#0a1d24"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#1ec8d8" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#1ec8d8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0 H0 V48" fill="none" stroke="#1ec8d8" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <rect width="1920" height="1080" fill="url(#grid)"/>
+  <circle cx="1420" cy="360" r="620" fill="url(#glow)"/>
+  <circle cx="300" cy="980" r="420" fill="url(#glow)" opacity="0.5"/>
+  <path d="M0 820 C 480 700, 1000 940, 1920 700" fill="none" stroke="#1ec8d8" stroke-opacity="0.18" stroke-width="2"/>
+  <path d="M0 880 C 560 790, 1120 1000, 1920 790" fill="none" stroke="#1ec8d8" stroke-opacity="0.10" stroke-width="2"/>
+  <!-- faint brand mark -->
+  <g transform="translate(1420 360)" opacity="0.10">
+    <polyline points="-150,-60 -90,0 -150,60" fill="none" stroke="#1ec8d8" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-40 -80 v90 a62 62 0 0 0 124 0 v-90" fill="none" stroke="#ffffff" stroke-width="34" stroke-linecap="round"/>
+    <rect x="110" y="70" width="56" height="26" rx="6" fill="#1ec8d8"/>
+  </g>
+</svg>

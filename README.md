@@ -1,55 +1,86 @@
-# Lumen OS
+<p align="center">
+  <img src="overlay/usr/share/udix/logo.svg" width="120" alt="Udix logo">
+</p>
 
-A lightweight Linux distribution with a Windows-style desktop.
+<h1 align="center">Udix</h1>
 
-- **Base:** Ubuntu 24.04 LTS (security updates until 2029)
-- **Desktop:** XFCE, laid out like Windows 10: bottom taskbar, Start menu with search, pinned apps, open-window buttons, system tray, clock, and a "show desktop" corner
-- **Look:** Arc theme, Papirus icons, Noto Sans font, its own logo and wallpaper (no Microsoft assets)
-- **Shortcuts:** `Super` Start menu, `Super+E` files, `Super+R` run, `Super+D` desktop, `Super+V` clipboard history, `Super+L` lock, `Ctrl+Shift+Esc` task manager, `Alt+Tab` switch windows, `Print` screenshot
-- **Apps:** Files (Thunar), Web browser (GNOME Web), Software Center (Flatpak/Flathub), Terminal, Text editor, Calculator, PDF viewer, Media player (Celluloid), Image viewer, Disks, Bluetooth manager, Night Light, Clipboard manager, Task manager, Archive manager
-- **Installer:** Calamares graphical installer, with an "Install Lumen OS" icon on the live desktop
-- **Boots on:** BIOS and UEFI (turn off Secure Boot; the boot loader isn't signed)
+<p align="center">
+  <b>Lightweight Linux. Familiar desktop.</b><br>
+  A custom Linux distribution by <b>Udhayakumar</b>: the speed and freedom of Linux with the ease of Windows.
+</p>
 
-## Using the ISO
+<p align="center">
+  <a href="https://github.com/udhayasam/lumen-os/releases/latest"><b>⬇ Download the latest ISO</b></a>
+</p>
 
-1. Write the ISO to a USB stick with [balenaEtcher](https://etcher.balena.io) or Rufus (use "DD mode" in Rufus), or open it in VirtualBox/VMware.
-2. Boot from it and pick **Try or install Lumen OS**. You'll get the live desktop signed in as `lumen`. The password is `live` if anything asks for one.
-3. Double-click **Install Lumen OS** on the desktop to install it to disk.
+<p align="center">
+  <img src="docs/desktop.png" width="720" alt="Udix desktop">
+</p>
 
-Recommended: 2 GB RAM, 15 GB disk.
+## Features
 
-## Building it yourself
+**Feels like Windows**
+- Bottom taskbar with Start menu and search, pinned apps, system tray and clock
+- Windows shortcuts: `Win` Start menu, `Win+E` files, `Win+R` run, `Win+D` desktop, `Win+L` lock, `Win+V` clipboard history, `Win+Shift+S` snip, `Win+←/→` snap windows, `Win+I` settings, `Ctrl+Shift+Esc` task manager, `Alt+Tab`
+- Runs many Windows programs (`.exe`) with Wine: just double-click them
+- Fonts that match Microsoft Office documents (Calibri, Cambria, Arial, Times New Roman)
 
-You need Ubuntu 24.04 (a VM is fine), about 10 GB of free space and an internet connection.
+**Light and fast**
+- XFCE desktop on Ubuntu 24.04 LTS (security updates until 2029)
+- zram compressed memory for smooth running on 2–4 GB RAM
+- Runs well in VirtualBox, with screen auto-resize and a shared clipboard
+
+**Everything you need**
+- Firefox, Software Center (Flathub app store), PDF viewer, media player, calculator, text editor, image viewer, disk tool
+- Printer support, Bluetooth, Night Light, power/battery settings
+- "Additional Drivers" tool for NVIDIA graphics cards
+
+**Looks the part**
+- Dark theme with Udix cyan accents, plus a one-click dark/light switch on the taskbar
+- Udix boot animation, login screen and installer
+- Welcome window: **Try Udix** or **Install Udix**
+- "About Udix" with version and computer specs
+
+**Installs anywhere**
+- Graphical installer: pick your language, disk and create your account
+- Boots on BIOS and UEFI, **including Secure Boot**
+
+## Screenshots
+
+| Start menu | Installer |
+|---|---|
+| <img src="docs/start-menu.png" width="400"> | <img src="docs/installer.png" width="400"> |
+
+## Install
+
+1. [Download the ISO](https://github.com/udhayasam/lumen-os/releases/latest).
+2. **VirtualBox:** New → choose the ISO → tick **Skip Unattended Installation** → Type *Linux*, *Ubuntu (64-bit)*, 4 GB RAM, 20 GB disk.
+   **Real PC:** write the ISO to a USB stick with [balenaEtcher](https://etcher.balena.io) and boot from it.
+3. Choose **Install Udix** in the welcome window and follow the steps.
+
+Live session login (if ever asked): user `udix`, password `live`. Recommended: 2 GB RAM (4 GB with Wine), 20 GB disk.
+
+## Build it yourself
+
+On Ubuntu 24.04 (a VM is fine), with about 15 GB free:
 
 ```bash
 sudo ./build.sh
 ```
 
-The ISO appears in `out/`. It takes 20–60 minutes depending on the machine; most of that is compression.
+The ISO appears in `out/`. Every push to `main` also builds a new ISO automatically with GitHub Actions and publishes it under [Releases](https://github.com/udhayasam/lumen-os/releases).
 
-## Making it yours
+## Customize
 
 | What | Where |
 |---|---|
-| Name and version | top of `build.sh` (`OS_NAME`, `OS_ID`, `OS_VERSION`) |
-| Apps included | `packages.list` (one package per line) |
-| Logo | `overlay/usr/share/lumen/logo.svg` |
-| Wallpaper | `overlay/usr/share/lumen/wallpaper.svg` |
-| Taskbar layout | `overlay/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-panel.xml` |
-| Theme, icons, fonts | `.../xsettings.xml` and `.../xfwm4.xml` in the same folder |
-| Keyboard shortcuts | `.../xfce4-keyboard-shortcuts.xml` |
-| Installer look | `customize.sh`, section "Installer (Calamares) branding" |
+| Name, version, author | top of `build.sh` |
+| Apps | `packages.list` |
+| Logo / wallpaper | `overlay/usr/share/udix/` |
+| Taskbar, theme, shortcuts | `overlay/etc/skel/.config/xfce4/xfconf/xfce-perchannel-xml/` |
+| Accent color, branding, installer | `customize.sh` |
+| Boot animation | `overlay/usr/share/plymouth/themes/udix/` |
 
-To try a change quickly without rebuilding, tweak the desktop in the live session (right-click the taskbar → Panel → Panel Preferences), then copy the files from `~/.config/xfce4/xfconf/xfce-perchannel-xml/` back into the overlay.
+## License
 
-## Ideas for next steps
-
-- Run Windows programs: add `wine` and `winetricks` to `packages.list`
-- Use Firefox instead of GNOME Web: add Mozilla's apt repository in `customize.sh`
-- A boot splash: add `plymouth` and `plymouth-themes`
-- Windows 11 look: centre the taskbar items and switch to a rounded theme
-
-## Legal notes
-
-Lumen OS is built from free software (mostly GPL). If you share the ISO, also publish this build kit so others can get the source. Don't add Microsoft's logos, wallpapers, icons or fonts, and don't call it "Windows".
+Udix is built from free and open-source software (mostly GPL). The build scripts in this repository are free to use and modify. Udix is not affiliated with Microsoft, Canonical or Ubuntu.

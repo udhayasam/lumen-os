@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Windows Program Settings (Wine)
+Comment=Configure how Windows programs run
+Exec=winecfg
+Icon=wine
+Terminal=false
+Categories=System;Settings;
+Keywords=wine;windows;exe;

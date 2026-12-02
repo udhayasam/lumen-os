@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Additional Drivers
+Comment=Install graphics and Wi-Fi drivers (e.g. NVIDIA)
+Exec=software-properties-gtk --open-tab=4
+Icon=jockey
+Categories=System;Settings;
+Keywords=driver;drivers;nvidia;graphics;gpu;wifi;

@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to Udix
+Exec=udix-welcome
+OnlyShowIn=XFCE;
+NoDisplay=true

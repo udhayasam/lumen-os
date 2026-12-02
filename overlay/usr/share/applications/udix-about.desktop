@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=About Udix
+Comment=Version, author and this computer's specs
+Exec=udix-about
+Icon=udix-logo
+Categories=System;Settings;
+Keywords=about;system;info;version;specs;

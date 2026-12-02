@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Windows key opens Start menu
+Comment=Tap Win for the Start menu; Win+key shortcuts keep working
+Exec=xcape -e "Super_L=Control_L|Escape"
+OnlyShowIn=XFCE;
+NoDisplay=true

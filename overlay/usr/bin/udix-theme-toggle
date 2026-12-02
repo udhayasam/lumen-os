@@ -1,0 +1,14 @@
+#!/bin/sh
+# Switch Udix between dark and light mode (window theme, icons, title bars).
+CUR=$(xfconf-query -c xsettings -p /Net/ThemeName 2>/dev/null)
+if [ "$CUR" = "Udix-Dark" ]; then
+  THEME=Udix; ICONS=Papirus; MODE=light
+else
+  THEME=Udix-Dark; ICONS=Papirus-Dark; MODE=dark
+fi
+xfconf-query -c xsettings -p /Net/ThemeName -s "$THEME"
+xfconf-query -c xsettings -p /Net/IconThemeName -s "$ICONS"
+xfconf-query -c xfwm4 -p /general/theme -s "$THEME"
+# Tell GTK 4 / libadwaita apps (Software Center) too
+gsettings set org.gnome.desktop.interface color-scheme "prefer-$MODE" 2>/dev/null || true
+notify-send -i udix-logo -t 2000 "Udix" "Switched to $MODE mode" 2>/dev/null || true

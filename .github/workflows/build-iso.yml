@@ -12,7 +12,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
 
@@ -33,7 +33,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           VERSION=$(grep -oP '^OS_VERSION="\K[^"]+' build.sh)
+          NAME=$(grep -oP '^OS_NAME="\K[^"]+' build.sh)
           TAG="v${VERSION}-build${{ github.run_number }}"
           gh release create "$TAG" out/*.iso out/SHA256SUMS \
-            --title "Lumen OS ${VERSION} (build ${{ github.run_number }})" \
-            --notes "Bootable ISO built from commit ${{ github.sha }}. Download the .iso, then open it in VirtualBox (tick \"Skip Unattended Installation\")."
+            --title "${NAME} ${VERSION} (build ${{ github.run_number }})" \
+            --notes "Bootable ${NAME} ISO built from commit ${{ github.sha }}. Download the .iso, then open it in VirtualBox (tick \"Skip Unattended Installation\") or write it to a USB stick with balenaEtcher. Boots on BIOS and UEFI, including Secure Boot." \
+            --latest

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Lumen OS: one Windows-style taskbar along the bottom -->
+<!-- Udix: one Windows-style taskbar along the bottom -->
 <channel name="xfce4-panel" version="1.0">
   <property name="configver" type="int" value="2"/>
   <property name="panels" type="array">
@@ -25,6 +25,7 @@
         <value type="int" value="11"/>
         <value type="int" value="2"/>
         <value type="int" value="3"/>
+        <value type="int" value="14"/>
         <value type="int" value="4"/>
         <value type="int" value="12"/>
         <value type="int" value="13"/>
@@ -38,7 +39,7 @@
   <property name="plugins" type="empty">
     <!-- Start menu -->
     <property name="plugin-1" type="string" value="whiskermenu">
-      <property name="button-icon" type="string" value="/usr/share/lumen/logo.svg"/>
+      <property name="button-icon" type="string" value="/usr/share/udix/logo.svg"/>
       <property name="show-button-title" type="bool" value="false"/>
       <property name="show-button-icon" type="bool" value="true"/>
       <property name="button-single-row" type="bool" value="false"/>
@@ -47,13 +48,14 @@
       <property name="position-search-alternate" type="bool" value="true"/>
       <property name="position-commands-alternate" type="bool" value="true"/>
       <property name="favorites" type="array">
-        <value type="string" value="org.gnome.Epiphany.desktop"/>
+        <value type="string" value="firefox.desktop"/>
         <value type="string" value="thunar.desktop"/>
         <value type="string" value="xfce4-terminal.desktop"/>
         <value type="string" value="org.xfce.mousepad.desktop"/>
         <value type="string" value="galculator.desktop"/>
         <value type="string" value="org.gnome.Software.desktop"/>
         <value type="string" value="xfce-settings-manager.desktop"/>
+        <value type="string" value="udix-about.desktop"/>
       </property>
     </property>
     <!-- Pinned apps -->
@@ -84,11 +86,17 @@
       <property name="expand" type="bool" value="true"/>
       <property name="style" type="uint" value="0"/>
     </property>
+    <!-- Dark / light mode switch -->
+    <property name="plugin-14" type="string" value="launcher">
+      <property name="items" type="array">
+        <value type="string" value="theme-toggle.desktop"/>
+      </property>
+    </property>
     <!-- System tray area -->
     <property name="plugin-4" type="string" value="systray">
       <property name="square-icons" type="bool" value="true"/>
     </property>
-    <property name="plugin-12" type="string" value="clipman"/>
+    <property name="plugin-12" type="string" value="xfce4-clipman-plugin"/>
     <property name="plugin-13" type="string" value="power-manager-plugin"/>
     <property name="plugin-5" type="string" value="pulseaudio">
       <property name="enable-keyboard-shortcuts" type="bool" value="true"/>

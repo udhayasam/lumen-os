@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Night Light
+Comment=Warmer screen colours in the evening
+Exec=redshift-gtk
+Icon=redshift
+OnlyShowIn=XFCE;
