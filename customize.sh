@@ -239,6 +239,18 @@ deb http://archive.ubuntu.com/ubuntu noble main restricted universe multiverse
 deb http://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
 deb http://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse
 YEOF
+# Secure Boot: Calamares copies the signed GRUB to EFI/BOOT/BOOTX64.EFI without shim, which
+# firmware rejects. Put shim there instead (like Ubuntu); on first boot shim's fallback
+# (fbx64.efi) creates the firmware boot entry from EFI/ubuntu/BOOTX64.CSV.
+ESP=$CHROOT/boot/efi/EFI
+if [ -f "$ESP/ubuntu/shimx64.efi" ]; then
+  mkdir -p "$ESP/BOOT"
+  cp "$ESP/ubuntu/shimx64.efi" "$ESP/BOOT/BOOTX64.EFI"
+  cp "$ESP/ubuntu/grubx64.efi" "$ESP/BOOT/grubx64.efi"
+  [ -f "$ESP/ubuntu/mmx64.efi" ] && cp "$ESP/ubuntu/mmx64.efi" "$ESP/BOOT/mmx64.efi"
+  [ -f "$ESP/BOOT/fbx64.efi" ] || cp "$CHROOT/usr/lib/shim/fbx64.efi" "$ESP/BOOT/fbx64.efi" 2>/dev/null || true
+  sync
+fi
 exit 0
 XEOF
 cat > /usr/sbin/bootloader-config <<XEOF
