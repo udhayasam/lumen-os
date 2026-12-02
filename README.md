@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/udhayasam/lumen-os/releases/latest"><b>⬇ Download the latest ISO</b></a>
+  <a href="https://github.com/udhaydevlab/vantix-os/releases/latest"><b>⬇ Download the latest ISO</b></a>
 </p>
 
 <p align="center">
@@ -53,7 +53,7 @@
 
 ## Install
 
-1. [Download the ISO](https://github.com/udhayasam/lumen-os/releases/latest).
+1. [Download the ISO](https://github.com/udhaydevlab/vantix-os/releases/latest).
 2. **VirtualBox:** New → choose the ISO → tick **Skip Unattended Installation** → Type *Linux*, *Ubuntu (64-bit)*, 4 GB RAM, 20 GB disk.
    **Real PC:** write the ISO to a USB stick with [balenaEtcher](https://etcher.balena.io) and boot from it.
 3. Choose **Install Vantix** in the welcome window and follow the steps.
@@ -68,7 +68,7 @@ On Ubuntu 24.04 (a VM is fine), with about 15 GB free:
 sudo ./build.sh
 ```
 
-The ISO appears in `out/`. Every push to `main` also builds a new ISO automatically with GitHub Actions and publishes it under [Releases](https://github.com/udhayasam/lumen-os/releases).
+The ISO appears in `out/`. Every push to `main` also builds a new ISO automatically with GitHub Actions and publishes it under [Releases](https://github.com/udhaydevlab/vantix-os/releases).
 
 ## Customize
 
