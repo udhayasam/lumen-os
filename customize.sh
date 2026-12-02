@@ -241,14 +241,17 @@ deb http://security.ubuntu.com/ubuntu noble-security main restricted universe mu
 YEOF
 # Secure Boot: Calamares copies the signed GRUB to EFI/BOOT/BOOTX64.EFI without shim, which
 # firmware rejects. Put shim there instead (like Ubuntu); on first boot shim's fallback
-# (fbx64.efi) creates the firmware boot entry from EFI/ubuntu/BOOTX64.CSV.
+# GRUB reads EFI/BOOT/grub.cfg, so it also boots from an external drive on any PC.
 ESP=$CHROOT/boot/efi/EFI
 if [ -f "$ESP/ubuntu/shimx64.efi" ]; then
   mkdir -p "$ESP/BOOT"
   cp "$ESP/ubuntu/shimx64.efi" "$ESP/BOOT/BOOTX64.EFI"
   cp "$ESP/ubuntu/grubx64.efi" "$ESP/BOOT/grubx64.efi"
   [ -f "$ESP/ubuntu/mmx64.efi" ] && cp "$ESP/ubuntu/mmx64.efi" "$ESP/BOOT/mmx64.efi"
-  [ -f "$ESP/BOOT/fbx64.efi" ] || cp "$CHROOT/usr/lib/shim/fbx64.efi" "$ESP/BOOT/fbx64.efi" 2>/dev/null || true
+  # No fbx64.efi here: on some laptops (HP) the fallback reboots straight into Windows,
+  # which breaks external/portable installs. GRUB finds its config next to itself instead.
+  rm -f "$ESP/BOOT/fbx64.efi"
+  [ -f "$ESP/ubuntu/grub.cfg" ] && cp "$ESP/ubuntu/grub.cfg" "$ESP/BOOT/grub.cfg"
   sync
 fi
 # Installed system: never show the live "Try / Install" welcome, and leave a marker

@@ -50,19 +50,35 @@ xcape
 libglib2.0-bin
 dconf-cli
 
-# Sound
+# Sound (laptop sound chips need the SOF firmware + ALSA UCM profiles)
 pipewire-pulse
+pipewire-alsa
+pipewire-audio
 wireplumber
 pavucontrol
+alsa-utils
+alsa-ucm-conf
+firmware-sof-signed
 
-# Network
+# Hardware video decoding (smooth YouTube, less battery)
+intel-media-va-driver
+mesa-va-drivers
+
+# Network (wpasupplicant is required for Wi-Fi; keyring remembers Wi-Fi passwords)
 network-manager
 network-manager-gnome
+wpasupplicant
+iw
+rfkill
+wireless-regdb
+gnome-keyring
+libpam-gnome-keyring
 
 # Look and feel
 arc-theme
 papirus-icon-theme
 fonts-noto-core
+fonts-noto-color-emoji
 gnome-themes-extra
 
 # Fonts that match Microsoft Office documents (Calibri, Cambria, Arial, Times, Courier)
@@ -132,6 +148,21 @@ e2fsprogs
 cryptsetup
 rsync
 nano
+
+# Everyday basics skipped by --no-install-recommends
+curl
+wget
+git
+unzip
+zip
+p7zip-full
+bash-completion
+xdg-user-dirs
+xdg-utils
+xdg-desktop-portal-gtk
+tumbler
+thermald
+fwupd
 librsvg2-bin
 librsvg2-common
 user-setup

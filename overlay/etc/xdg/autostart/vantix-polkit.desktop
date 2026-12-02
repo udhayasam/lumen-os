@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Authentication Agent
+Comment=Asks for your password when an app needs admin rights (App Store, Bluetooth, disks)
+Exec=lxpolkit
+OnlyShowIn=XFCE;
+NoDisplay=true
+X-GNOME-AutoRestart=true

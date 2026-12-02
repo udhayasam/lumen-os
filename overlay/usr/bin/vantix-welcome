@@ -6,7 +6,12 @@
 MARK="${XDG_RUNTIME_DIR:-/tmp}/vantix-welcome-shown"
 [ -e "$MARK" ] && exit 0
 touch "$MARK"
-sleep 4
+# Wait until the desktop and taskbar are up, so the window doesn't look frozen
+i=0
+while [ $i -lt 60 ] && ! { pgrep -x xfce4-panel >/dev/null && pgrep -x xfdesktop >/dev/null; }; do
+  sleep 1; i=$((i+1))
+done
+sleep 5
 
 . /etc/os-release
 # Follow Vantix dark/light mode in these GTK4 pop-ups
