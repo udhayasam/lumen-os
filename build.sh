@@ -126,6 +126,17 @@ set menu_color_normal=light-cyan/black
 set menu_color_highlight=black/light-cyan
 set color_normal=light-gray/black
 
+# Already installed? Then start the installed system by default (like Windows Setup's
+# "press any key to boot from CD"), so a forgotten ISO doesn't boot the live session again.
+if [ "\${grub_platform}" = "pc" ]; then insmod part_gpt; insmod part_msdos; insmod ext2; fi
+if search --no-floppy --file --set=installed /etc/${OS_ID}-installed; then
+  set timeout=8
+  menuentry "Start $OS_NAME (installed on this computer)" {
+    set root=\$installed
+    configfile /boot/grub/grub.cfg
+  }
+fi
+
 menuentry "Try or install $OS_NAME $OS_VERSION" {
   linux /live/vmlinuz $BOOTARGS
   initrd /live/initrd.img
@@ -151,7 +162,7 @@ EOF
 cp /usr/lib/grub/i386-pc/*.mod /usr/lib/grub/i386-pc/*.lst "$ISO_DIR/boot/grub/i386-pc/"
 grub-mkimage -O i386-pc-eltorito -p /boot/grub -o "$ISO_DIR/boot/grub/i386-pc/eltorito.img" \
   biosdisk iso9660 part_msdos part_gpt normal search search_fs_file configfile linux echo test \
-  all_video gfxterm chain
+  all_video gfxterm chain ext2 part_gpt part_msdos
 
 # UEFI: Microsoft-signed shim -> Canonical-signed GRUB -> Canonical-signed kernel (Secure Boot safe)
 cp "$CHROOT/usr/lib/shim/shimx64.efi.signed.latest" "$ISO_DIR/EFI/boot/bootx64.efi"

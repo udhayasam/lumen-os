@@ -251,8 +251,13 @@ if [ -f "$ESP/ubuntu/shimx64.efi" ]; then
   [ -f "$ESP/BOOT/fbx64.efi" ] || cp "$CHROOT/usr/lib/shim/fbx64.efi" "$ESP/BOOT/fbx64.efi" 2>/dev/null || true
   sync
 fi
+# Installed system: never show the live "Try / Install" welcome, and leave a marker
+# so the ISO's boot menu can offer "Start @OS_NAME@ (installed)" first.
+rm -f $CHROOT/etc/xdg/autostart/@OS_ID@-welcome.desktop
+echo "Installed from the @OS_NAME@ ISO on $(date -u +%Y-%m-%d)" > $CHROOT/etc/@OS_ID@-installed
 exit 0
 XEOF
+sed -i "s/@OS_ID@/$OS_ID/g; s/@OS_NAME@/$OS_NAME/g" /usr/sbin/sources-final
 cat > /usr/sbin/bootloader-config <<XEOF
 #!/bin/bash
 # $OS_NAME: GRUB (BIOS) and signed GRUB + shim (UEFI / Secure Boot) are already in the image.

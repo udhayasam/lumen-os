@@ -1,6 +1,8 @@
 #!/bin/sh
 # Vantix welcome window: shown once when the live session starts (never on installed systems).
 [ -d /run/live/medium ] || exit 0
+. /etc/os-release
+[ -e "/etc/${ID}-installed" ] && exit 0
 MARK="${XDG_RUNTIME_DIR:-/tmp}/vantix-welcome-shown"
 [ -e "$MARK" ] && exit 0
 touch "$MARK"
