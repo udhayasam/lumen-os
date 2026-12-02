@@ -20,7 +20,7 @@ VERSION_CODENAME=noble
 ID=$OS_ID
 ID_LIKE="ubuntu debian"
 UBUNTU_CODENAME=noble
-HOME_URL="https://github.com/udhayasam/lumen-os"
+HOME_URL="https://github.com/udhaydevlab/vantix-os"
 LOGO=vantix-logo
 VANTIX_AUTHOR="$OS_AUTHOR"
 EOF
@@ -203,8 +203,8 @@ strings:
     versionedName:       "$OS_NAME $OS_VERSION"
     shortVersionedName:  "$OS_NAME $OS_VERSION"
     bootloaderEntryName: "$OS_NAME"
-    productUrl:          "https://github.com/udhayasam/lumen-os"
-    supportUrl:          "https://github.com/udhayasam/lumen-os/issues"
+    productUrl:          "https://github.com/udhaydevlab/vantix-os"
+    supportUrl:          "https://github.com/udhaydevlab/vantix-os/issues"
     knownIssuesUrl:      ""
     releaseNotesUrl:     ""
 images:
